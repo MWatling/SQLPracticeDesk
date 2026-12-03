@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Practice Desk</title>
+<link rel="stylesheet" href="style.css">
+<script src="sql-wasm.js" defer></script>
+<script src="examples.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<h1><span class="database-icon" aria-hidden="true">▤</span> SQL Practice Desk</h1>
+<div class="toolbar">
+<button id="new" disabled>New database</button>
+<button id="open" disabled>Open .db</button>
+<input id="file" type="file" accept=".db,.sqlite,.sqlite3" hidden>
+<button id="save" aria-controls="save-feedback" aria-expanded="false" disabled>Save .db</button>
+<button id="sample" disabled>Load School database</button>
+<span id="filename"></span>
+</div>
+<div id="save-feedback" class="save-feedback" hidden>
+<form id="save-form">
+<label for="save-name">File name</label>
+<input id="save-name" type="text" required maxlength="200" placeholder="e.g. SQL homework.db" autocomplete="off" spellcheck="false">
+<button id="choose-location" type="submit">Choose save location</button>
+<button id="cancel-save" type="button">Cancel</button>
+</form>
+<p id="save-message" role="status"></p>
+<a id="download" hidden>Download database</a>
+<p id="preview-help" hidden>To choose a save folder, <a href="./" target="_blank" rel="noopener">open SQL Practice Desk in a Chrome or Edge tab</a>. The new tab starts with School.db.</p>
+</div>
+</header>
+<div class="workspace">
+<aside aria-labelledby="database-title">
+<h2 id="database-title">Database</h2>
+<div id="schema"></div>
+</aside>
+<section class="desk" aria-labelledby="editor-title">
+<div class="editor-bar"><h2 id="editor-title">SQL editor</h2><button class="primary" id="run" disabled>Run SQL</button></div>
+<div class="editor">
+<pre id="numbers" aria-hidden="true">1</pre>
+<pre id="highlight" aria-hidden="true"></pre>
+<textarea id="sql" aria-labelledby="editor-title" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+</div>
+<div class="examples">
+<label for="example">SQL examples</label>
+<select id="example" disabled><option value="">Choose an example</option></select>
+<span class="shortcut">Run with Ctrl / ⌘ + Enter</span>
+</div>
+<p id="note" hidden></p>
+<p id="status" role="status">Loading SQLite…</p>
+<div id="results"></div>
+</section>
+</div>
+</main>
+</body>
+</html>
